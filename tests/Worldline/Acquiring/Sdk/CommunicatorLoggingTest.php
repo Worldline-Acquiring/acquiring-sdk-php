@@ -2,6 +2,7 @@
 namespace Worldline\Acquiring\Sdk;
 
 use ErrorException;
+use PHPUnit\Framework\Attributes\Group;
 use ReflectionMethod;
 use stdClass;
 use Worldline\Acquiring\Sdk\Communication\CommunicatorLoggerHelper;
@@ -16,9 +17,7 @@ use Worldline\Acquiring\Sdk\TestUtil\TestErrorResponse;
 use Worldline\Acquiring\Sdk\TestUtil\TestingAuthenticator;
 use Worldline\Acquiring\Sdk\TestUtil\TestingConnection;
 
-/**
- * @group logging
- */
+#[Group('logging')]
 class CommunicatorLoggingTest extends TestCase
 {
     public function testOnlyLogWhileLoggingIsEnabled()
@@ -32,14 +31,14 @@ class CommunicatorLoggingTest extends TestCase
             $connection
         );
         $logger = $this->getMockBuilder('\Worldline\Acquiring\Sdk\Logging\CommunicatorLogger')->getMock();
-        $logger->expects($this->exactly(2))->method('log')->will(
-            $this->returnCallback(function ($message) {
+        $logger->expects($this->exactly(2))->method('log')->willReturnCallback(
+            function ($message) {
                 $messageParts = explode("\n", $message);
                 $this->assertGreaterThanOrEqual(2, count($messageParts));
                 if (strpos($messageParts[0], 'Outgoing request') === 0) {
                     $this->assertStringContainsString('/bar', $messageParts[1]);
                 }
-            })
+            }
         );
         $logger->expects($this->never())->method('logException');
         $responseClassMap = new ResponseClassMap();
@@ -74,13 +73,13 @@ class CommunicatorLoggingTest extends TestCase
         );
         $traceId = $this->extractTraceId($rawObfuscatedRequest);
         $logger = $this->getMockBuilder('\Worldline\Acquiring\Sdk\Logging\CommunicatorLogger')->getMock();
-        $logger->expects($this->exactly(2))->method('log')->will(
-            $this->returnCallback(function ($message) use ($rawObfuscatedRequest, $traceId) {
+        $logger->expects($this->exactly(2))->method('log')->willReturnCallback(
+            function ($message) use ($rawObfuscatedRequest, $traceId) {
                 $messageHeader = strstr($message, "\n", true);
                 if (strpos($messageHeader, 'Outgoing request') === 0) {
                     $this->assertEquals(trim(strstr($this->replaceTraceId($message, $traceId), "\n")), $rawObfuscatedRequest);
                 }
-            })
+            }
         );
         $logger->expects($this->never())->method('logException');
         $communicator->enableLogging($logger);
@@ -112,13 +111,13 @@ class CommunicatorLoggingTest extends TestCase
         );
         $traceId = $this->extractTraceId($rawObfuscatedRequest);
         $logger = $this->getMockBuilder('\Worldline\Acquiring\Sdk\Logging\CommunicatorLogger')->getMock();
-        $logger->expects($this->exactly(2))->method('log')->will(
-            $this->returnCallback(function ($message) use ($rawObfuscatedRequest, $traceId) {
+        $logger->expects($this->exactly(2))->method('log')->willReturnCallback(
+            function ($message) use ($rawObfuscatedRequest, $traceId) {
                 $messageHeader = strstr($message, "\n", true);
                 if (strpos($messageHeader, 'Outgoing request') === 0) {
                     $this->assertEquals(trim(strstr($this->replaceTraceId($message, $traceId), "\n")), $rawObfuscatedRequest);
                 }
-            })
+            }
         );
         $logger->expects($this->never())->method('logException');
         $communicator->enableLogging($logger);
@@ -141,13 +140,13 @@ class CommunicatorLoggingTest extends TestCase
         $httpObfuscator = new HttpObfuscator();
         $rawObfuscatedResponse = $httpObfuscator->getRawObfuscatedResponse($connectionResponse);
         $logger = $this->getMockBuilder('\Worldline\Acquiring\Sdk\Logging\CommunicatorLogger')->getMock();
-        $logger->expects($this->exactly(2))->method('log')->will(
-            $this->returnCallback(function ($message) use ($rawObfuscatedResponse) {
+        $logger->expects($this->exactly(2))->method('log')->willReturnCallback(
+            function ($message) use ($rawObfuscatedResponse) {
                 $messageHeader = strstr($message, "\n", true);
                 if (strpos($messageHeader, 'Incoming response') === 0) {
                     $this->assertEquals(trim(strstr($message, "\n")), $rawObfuscatedResponse);
                 }
-            })
+            }
         );
         $logger->expects($this->never())->method('logException');
         $communicator->enableLogging($logger);
@@ -176,13 +175,13 @@ class CommunicatorLoggingTest extends TestCase
         $httpObfuscator = new HttpObfuscator();
         $rawObfuscatedResponse = $httpObfuscator->getRawObfuscatedResponse($connectionResponse);
         $logger = $this->getMockBuilder('\Worldline\Acquiring\Sdk\Logging\CommunicatorLogger')->getMock();
-        $logger->expects($this->exactly(2))->method('log')->will(
-            $this->returnCallback(function ($message) use ($rawObfuscatedResponse) {
+        $logger->expects($this->exactly(2))->method('log')->willReturnCallback(
+            function ($message) use ($rawObfuscatedResponse) {
                 $messageHeader = strstr($message, "\n", true);
                 if (strpos($messageHeader, 'Incoming response') === 0) {
                     $this->assertEquals(trim(strstr($message, "\n")), $rawObfuscatedResponse);
                 }
-            })
+            }
         );
         $logger->expects($this->never())->method('logException');
         $communicator->enableLogging($logger);
@@ -209,17 +208,17 @@ class CommunicatorLoggingTest extends TestCase
             $connection
         );
         $logger = $this->getMockBuilder('\Worldline\Acquiring\Sdk\Logging\CommunicatorLogger')->getMock();
-        $logger->expects($this->once())->method('log')->will(
-            $this->returnCallback(function ($message) {
+        $logger->expects($this->once())->method('log')->willReturnCallback(
+            function ($message) {
                 $messageHeader = strstr($message, "\n", true);
                 $this->assertStringContainsString('Outgoing request', $messageHeader);
-            })
+            }
         );
-        $logger->expects($this->once())->method('logException')->will(
-            $this->returnCallback(function ($message, $exception) use ($errorException) {
+        $logger->expects($this->once())->method('logException')->willReturnCallback(
+            function ($message, $exception) use ($errorException) {
                 $this->assertStringNotContainsString("\n", $message);
                 $this->assertEquals($errorException, $exception);
-            })
+            }
         );
         $communicator->enableLogging($logger);
         $responseClassMap = new ResponseClassMap();
@@ -234,9 +233,9 @@ class CommunicatorLoggingTest extends TestCase
     /**
      * @return DataObject
      */
-    protected function getMockRequestDataObject()
+    protected function getMockRequestDataObject(): DataObject
     {
-        $requestDataObject = $this->getMockBuilder('\Worldline\Acquiring\Sdk\Domain\DataObject')->getMock();
+        $requestDataObject = $this->createStub(DataObject::class);
         $convertedDataObject = new stdClass();
         $convertedDataObject->customer = new stdClass();
         $convertedDataObject->customer->firstName = 'John';
@@ -262,28 +261,27 @@ class CommunicatorLoggingTest extends TestCase
      * @param Connection $connection
      * @return CommunicatorLoggerHelper
      */
-    protected function getCommunicatorLoggerHelper(Connection $connection)
+    protected function getCommunicatorLoggerHelper(Connection $connection): CommunicatorLoggerHelper
     {
         $method = new ReflectionMethod($connection, 'getCommunicatorLoggerHelper');
-        $method->setAccessible(true);
         return $method->invoke($connection);
     }
 
     /**
      * @param Communicator $communicator
-     * @param $httpMethod
-     * @param $relativeUriPathWithRequestParameters
+     * @param string $httpMethod
+     * @param string $relativeUriPathWithRequestParameters
      * @param CallContext|null $callContext
      * @return string[]
      */
     protected function getCommunicatorRequestHeaders(
         Communicator $communicator,
-        $httpMethod,
-        $relativeUriPathWithRequestParameters,
-        CallContext $callContext = null
-    ) {
+        string       $httpMethod,
+        string       $relativeUriPathWithRequestParameters,
+        CallContext  $callContext = null
+    ): array
+    {
         $method = new ReflectionMethod($communicator, 'getRequestHeaders');
-        $method->setAccessible(true);
         return $method->invoke(
             $communicator,
             $httpMethod,
@@ -293,13 +291,15 @@ class CommunicatorLoggingTest extends TestCase
         );
     }
 
-    private function extractTraceId($rawObfuscatedRequest) {
+    private function extractTraceId(string $rawObfuscatedRequest): string
+    {
         $matches = [];
         preg_match("/Trace-Id: ([-a-zA-Z0-9]+)/", $rawObfuscatedRequest, $matches);
         return $matches[1];
     }
 
-    private function replaceTraceId($rawObfuscatedRequest, $traceId) {
+    private function replaceTraceId(string $rawObfuscatedRequest, string $traceId)
+    {
         return preg_replace("/Trace-Id: ([-a-zA-Z0-9]+)/", "Trace-Id: $traceId", $rawObfuscatedRequest);
     }
 }

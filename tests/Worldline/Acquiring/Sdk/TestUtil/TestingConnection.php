@@ -7,8 +7,8 @@ use Worldline\Acquiring\Sdk\Communication\DefaultConnection;
 
 class TestingConnection extends DefaultConnection
 {
-    private $response;
-    private $exception;
+    private ?ConnectionResponse $response;
+    private ?Exception $exception;
 
     function __construct(ConnectionResponse $response = null, Exception $exception = null)
     {
@@ -18,12 +18,13 @@ class TestingConnection extends DefaultConnection
     }
 
     protected function executeRequest(
-        $httpMethod,
-        $requestUri,
-        $requestHeaders,
-        $body,
+        string   $httpMethod,
+        string   $requestUri,
+        array    $requestHeaders,
+                 $body,
         callable $responseHandler
-    ) {
+    ): ?ConnectionResponse
+    {
         if (!is_null($this->exception)) {
             throw $this->exception;
         } else {

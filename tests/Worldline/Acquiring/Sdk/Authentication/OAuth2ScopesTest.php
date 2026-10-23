@@ -1,12 +1,10 @@
 <?php
 namespace Worldline\Acquiring\Sdk\Authentication;
 
+use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\TestCase;
 
-/**
- * @group authentication
- *
- */
+#[Group('authentication')]
 class OAuth2ScopesTest extends TestCase
 {
     function testAll()

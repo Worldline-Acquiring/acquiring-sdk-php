@@ -10,7 +10,7 @@ use Worldline\Acquiring\Sdk\V1\Domain\ApiPaymentResource;
 use Worldline\Acquiring\Sdk\V1\Domain\ApiPaymentResponse;
 use Worldline\Acquiring\Sdk\V1\Domain\CardDataForDcc;
 use Worldline\Acquiring\Sdk\V1\Domain\CardPaymentData;
-use Worldline\Acquiring\Sdk\V1\Domain\GetDCCRateRequest;
+use Worldline\Acquiring\Sdk\V1\Domain\GetDccRateRequest;
 use Worldline\Acquiring\Sdk\V1\Domain\GetDccRateResponse;
 use Worldline\Acquiring\Sdk\V1\Domain\PaymentReferences;
 use Worldline\Acquiring\Sdk\V1\Domain\PlainCardData;
@@ -22,17 +22,17 @@ class ClientTestCase extends TestCase
     /**
      * @var Client|null
      */
-    protected $client = null;
+    protected ?Client $client = null;
 
     /**
      * @var Client|null
      */
-    protected $proxyClient = null;
+    protected ?Client $proxyClient = null;
 
     /**
      * @return Client
      */
-    protected function getClient()
+    protected function getClient(): Client
     {
         if (is_null($this->client)) {
             $communicatorConfiguration = $this->getCommunicatorConfiguration();
@@ -46,7 +46,7 @@ class ClientTestCase extends TestCase
     /**
      * @return Client
      */
-    protected function getProxyClient()
+    protected function getProxyClient(): Client
     {
         $proxyHost = $this->getProxyHost();
         if (!$proxyHost) {
@@ -71,7 +71,7 @@ class ClientTestCase extends TestCase
     /**
      * @return Client
      */
-    protected function getClientWithCustomScopes($oauth2Scopes)
+    protected function getClientWithCustomScopes(?string $oauth2Scopes): Client
     {
         $communicatorConfiguration = $this->getCommunicatorConfiguration();
         $communicatorConfiguration->setOAuth2Scopes($oauth2Scopes);
@@ -124,7 +124,8 @@ class ClientTestCase extends TestCase
         $this->assertEquals(2, $response->totalAuthorizedAmount->numberOfDecimals);
     }
 
-    protected function assertPaymentStatusResponse($paymentId, ApiPaymentResource $response) {
+    protected function assertPaymentStatusResponse(string $paymentId, ApiPaymentResource $response)
+    {
         $this->assertNotNull($response->initialAuthorizationCode);
         $this->assertEquals($paymentId, $response->paymentId);
         $this->assertEquals("AUTHORIZED", $response->status);
@@ -132,11 +133,11 @@ class ClientTestCase extends TestCase
 
     /**
      * @param int $amount
-     * @return GetDCCRateRequest
+     * @return GetDccRateRequest
      */
-    protected function getGetDCCRateRequest($amount = 200)
+    protected function getGetDccRateRequest(int $amount = 200): GetDccRateRequest
     {
-        $request = new GetDCCRateRequest();
+        $request = new GetDccRateRequest();
         $request->operationId = $this->uuid();
         $request->targetCurrency = "EUR";
         $request->cardPaymentData = new CardDataForDcc();
@@ -155,7 +156,7 @@ class ClientTestCase extends TestCase
         return $request;
     }
 
-    protected function assertDccRateResponse(GetDCCRateRequest $body, GetDccRateResponse $response)
+    protected function assertDccRateResponse(GetDccRateRequest $body, GetDccRateResponse $response)
     {
         $this->assertNotNull($response->proposal);
         $this->assertNotNull($response->proposal->originalAmount);

@@ -6,12 +6,12 @@ use Worldline\Acquiring\Sdk\Domain\DataObject;
 class TestErrorResponse extends DataObject
 {
     /** @var string */
-    public $errorId;
+    public string $errorId;
 
     /** @var string */
-    public $errorMessage;
+    public string $errorMessage;
 
-    public function toObject()
+    public function toObject(): object
     {
         $object = parent::toObject();
         $object->errorId = $this->errorId;
@@ -19,7 +19,7 @@ class TestErrorResponse extends DataObject
         return $object;
     }
 
-    public function fromObject($object)
+    public function fromObject(object $object): TestErrorResponse
     {
         parent::fromObject($object);
         $this->errorId = $object->errorId;

@@ -12,12 +12,12 @@ class DefaultOAuth2TokenCache implements OAuth2TokenCache
     const EXPIRATION_TIMESTAMP_PREFIX = 'acquiring.api.oauth2.expiration-timestamp';
 
     /** @var array<string, string> */
-    private $array;
+    private array $array;
 
     /**
-     * @param array<string, string>$array an array in which the cached OAuth2 access token and expiration timestamp will be stored.
+     * @param array<string, string> $array an array in which the cached OAuth2 access token and expiration timestamp will be stored.
      */
-    public function __construct(&$array = array())
+    public function __construct(array &$array = array())
     {
         $this->array = &$array;
     }
@@ -26,7 +26,7 @@ class DefaultOAuth2TokenCache implements OAuth2TokenCache
      * @param string $tokenIdentifier An identifier for the access token, derived from the URI path.
      * @return string|null The currently cached OAuth2 access token, or null if not set or expired.
      */
-    public function getOAuth2AccessToken(string $tokenIdentifier)
+    public function getOAuth2AccessToken(string $tokenIdentifier): ?string
     {
         $accessTokenKey = $this->addPrefix($tokenIdentifier, self::OAUTH2_ACCESS_TOKEN_PREFIX);
         $timestampKey = $this->addPrefix($tokenIdentifier, self::EXPIRATION_TIMESTAMP_PREFIX);
@@ -44,13 +44,13 @@ class DefaultOAuth2TokenCache implements OAuth2TokenCache
      * @param string $oauth2AccessToken The OAuth2 access token to store.
      * @param int $expirationTimestamp The timestamp the OAuth2 access token expires, as a number of seconds since the Unix Epoch (January 1 1970 00:00:00 GMT).
      */
-    public function storeOAuth2AccessToken($tokenIdentifier, $oauth2AccessToken, $expirationTimestamp)
+    public function storeOAuth2AccessToken(string $tokenIdentifier, string $oauth2AccessToken, int $expirationTimestamp): void
     {
         $this->array[$this->addPrefix($tokenIdentifier, self::OAUTH2_ACCESS_TOKEN_PREFIX)] = $oauth2AccessToken;
         $this->array[$this->addPrefix($tokenIdentifier, self::EXPIRATION_TIMESTAMP_PREFIX)] = strval($expirationTimestamp);
     }
 
-    private function addPrefix($tokenIdentifier, $prefix)
+    private function addPrefix(string $tokenIdentifier, string $prefix): string
     {
         if (!$tokenIdentifier) {
             return $prefix;

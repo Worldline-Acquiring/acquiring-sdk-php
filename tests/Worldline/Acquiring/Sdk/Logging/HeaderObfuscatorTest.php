@@ -1,22 +1,23 @@
 <?php
 namespace Worldline\Acquiring\Sdk\Logging;
 
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\TestCase;
 
-/**
- * @group obfuscation
- */
+#[Group('obfuscation')]
 class HeaderObfuscatorTest extends TestCase
 {
     /**
-     * @dataProvider headerObfuscatorProvider
      * @param string[] $headers
      * @param string[] $obfuscatedHeaders
      */
+    #[DataProvider('headerObfuscatorProvider')]
     public function testHeaderObfuscator(
-        $headers,
-        $obfuscatedHeaders
-    ) {
+        array $headers,
+        array $obfuscatedHeaders
+    )
+    {
         $headerObfuscator = new HeaderObfuscator();
         $this->assertEquals($obfuscatedHeaders, $headerObfuscator->obfuscateHeaders($headers));
     }
@@ -24,7 +25,7 @@ class HeaderObfuscatorTest extends TestCase
     /**
      * @return array
      */
-    public function headerObfuscatorProvider()
+    public static function headerObfuscatorProvider(): array
     {
         return array(
             array(
@@ -57,14 +58,15 @@ class HeaderObfuscatorTest extends TestCase
         );
     }
     /**
-     * @dataProvider customHeaderObfuscatorProvider
      * @param string[] $headers
      * @param string[] $obfuscatedHeaders
      */
+    #[DataProvider('customHeaderObfuscatorProvider')]
     public function testCustomHeaderObfuscator(
-        $headers,
-        $obfuscatedHeaders
-    ) {
+        array $headers,
+        array $obfuscatedHeaders
+    )
+    {
         $headerObfuscator = new HeaderObfuscator();
         $headerObfuscator->setCustomRule('content-type', function ($value, $valueObfuscator) {
             return $valueObfuscator->obfuscateAll($value);
@@ -78,7 +80,7 @@ class HeaderObfuscatorTest extends TestCase
     /**
      * @return array
      */
-    public function customHeaderObfuscatorProvider()
+    public static function customHeaderObfuscatorProvider(): array
     {
         return array(
             array(

@@ -1,28 +1,29 @@
 <?php
 namespace Worldline\Acquiring\Sdk\Communication;
 
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\TestCase;
 
-/**
- * @group obfuscation
- */
+#[Group('obfuscation')]
 class HttpObfuscatorTest extends TestCase
 {
     /**
-     * @dataProvider rawObfuscatedRequestProvider
-     * @param $requestMethod
-     * @param $relativeRequestUri
+     * @param string $requestMethod
+     * @param string $relativeRequestUri
      * @param array $requestHeaders
      * @param string $requestBody
      * @param string $expectedRawObfuscatedRequest
      */
+    #[DataProvider('rawObfuscatedRequestProvider')]
     public function testRawObfuscatedRequest(
-        $requestMethod,
-        $relativeRequestUri,
-        array $requestHeaders,
-        $requestBody,
-        $expectedRawObfuscatedRequest
-    ) {
+        string $requestMethod,
+        string $relativeRequestUri,
+        array  $requestHeaders,
+        string $requestBody,
+        string $expectedRawObfuscatedRequest
+    )
+    {
         $httpObfuscator = new HttpObfuscator();
         $this->assertEquals(
             $expectedRawObfuscatedRequest,
@@ -33,7 +34,7 @@ class HttpObfuscatorTest extends TestCase
     /**
      * @return array
      */
-    public function rawObfuscatedRequestProvider()
+    public static function rawObfuscatedRequestProvider(): array
     {
         return array(
             array(
@@ -78,11 +79,11 @@ class HttpObfuscatorTest extends TestCase
     }
 
     /**
-     * @dataProvider rawObfuscatedResponseProvider
      * @param ConnectionResponse $response
      * @param string $expectedRawObfuscatedResponse
      */
-    public function testRawObfuscatedResponse(ConnectionResponse $response, $expectedRawObfuscatedResponse)
+    #[DataProvider('rawObfuscatedResponseProvider')]
+    public function testRawObfuscatedResponse(ConnectionResponse $response, string $expectedRawObfuscatedResponse)
     {
         $httpObfuscator = new HttpObfuscator();
         $this->assertEquals(
@@ -94,7 +95,7 @@ class HttpObfuscatorTest extends TestCase
     /**
      * @return array
      */
-    public function rawObfuscatedResponseProvider()
+    public static function rawObfuscatedResponseProvider(): array
     {
         return array(
             array(

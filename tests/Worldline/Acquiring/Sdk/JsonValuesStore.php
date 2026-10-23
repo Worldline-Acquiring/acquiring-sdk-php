@@ -12,17 +12,17 @@ class JsonValuesStore
     /**
      * @var null|string
      */
-    private $valuesFilePath;
+    private ?string $valuesFilePath;
 
     /**
      * @var null|StdClass
      */
-    private $valuesObject = null;
+    private ?StdClass $valuesObject = null;
 
     /**
-     * @param $valuesFilePath
+     * @param string $valuesFilePath
      */
-    public function __construct($valuesFilePath)
+    public function __construct(string $valuesFilePath)
     {
         $this->valuesFilePath = $valuesFilePath;
     }
@@ -33,7 +33,7 @@ class JsonValuesStore
      * @return mixed
      * @throws Exception
      */
-    public function getValue($key, $isRequired = true)
+    public function getValue(string $key, bool $isRequired = true)
     {
         $valuesObject = $this->getValuesObject();
         $value = null;
@@ -50,7 +50,7 @@ class JsonValuesStore
      * @return StdClass
      * @throws Exception
      */
-    protected function getValuesObject()
+    protected function getValuesObject(): StdClass
     {
         if (is_null($this->valuesObject)) {
             if (!file_exists($this->valuesFilePath)) {

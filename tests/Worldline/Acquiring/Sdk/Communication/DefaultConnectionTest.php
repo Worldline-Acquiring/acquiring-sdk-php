@@ -2,6 +2,8 @@
 namespace Worldline\Acquiring\Sdk\Communication;
 
 use ErrorException;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Group;
 use ReflectionMethod;
 use Worldline\Acquiring\Sdk\Communicator;
 use Worldline\Acquiring\Sdk\Logging\BodyObfuscator;
@@ -9,14 +11,11 @@ use Worldline\Acquiring\Sdk\Logging\HeaderObfuscator;
 use Worldline\Acquiring\Sdk\TestCase;
 use Worldline\Acquiring\Sdk\TestUtil\TestingAuthenticator;
 
-/**
- * @group default_connection
- *
- */
+#[Group('default_connection')]
 class DefaultConnectionTest extends TestCase
 {
     /** @var DefaultConnection */
-    protected $connection;
+    protected DefaultConnection $connection;
 
     public function setUp(): void
     {
@@ -140,11 +139,11 @@ class DefaultConnectionTest extends TestCase
     }
 
     /**
-     * @dataProvider timeoutAndDelayProvider
      * @param int $timeout
      * @param int $delay
      */
-    public function testReadTimeoutNotExceeded($timeout, $delay)
+    #[DataProvider('timeoutAndDelayProvider')]
+    public function testReadTimeoutNotExceeded(int $timeout, int $delay)
     {
         $this->skipWithoutHttpBin();
 
@@ -161,7 +160,8 @@ class DefaultConnectionTest extends TestCase
         $this->assertEquals(200, $responseBuilder->getResponse()->getHttpStatusCode());
     }
 
-    public function timeoutAndDelayProvider() {
+    public static function timeoutAndDelayProvider(): array
+    {
         print "Returning timeouts and delays";
         return array(
             array(-1, 1), // no timeout
@@ -170,11 +170,11 @@ class DefaultConnectionTest extends TestCase
         );
     }
 
-    private function getRequestHeaders($httpMethod, $relativeUri, $contentType = '') {
+    private function getRequestHeaders(string $httpMethod, string $relativeUri, string $contentType = '')
+    {
         $communicatorConfiguration = $this->getCommunicatorConfiguration();
         $communicator = new Communicator($communicatorConfiguration, new TestingAuthenticator());
         $method = new ReflectionMethod($communicator, 'getRequestHeaders');
-        $method->setAccessible(true);
         return $method->invoke($communicator, $httpMethod, $relativeUri, $contentType);
     }
 }

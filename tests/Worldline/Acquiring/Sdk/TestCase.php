@@ -11,27 +11,18 @@ abstract class TestCase extends \PHPUnit\Framework\TestCase
     /**
      * @var string
      */
-    private $configFilePath;
+    private string $configFilePath = __DIR__ . '/../../../config.json';
 
     /**
      * @var JsonValuesStore|null
      */
-    private $jsonValuesStore = null;
-
-    /**
-     *
-     */
-    public function __construct($name = null, array $data = array(), $dataName = '')
-    {
-        parent::__construct($name, $data, $dataName);
-        $this->configFilePath = dirname(__FILE__) . '/../../../config.json';
-    }
+    private ?JsonValuesStore $jsonValuesStore = null;
 
     /**
      * @return string
      * @throws Exception
      */
-    protected function getMerchantId()
+    protected function getMerchantId(): string
     {
         return $this->getJsonValuesStore()->getValue('merchant_id');
     }
@@ -40,7 +31,7 @@ abstract class TestCase extends \PHPUnit\Framework\TestCase
      * @return string
      * @throws Exception
      */
-    protected function getAcquirerId()
+    protected function getAcquirerId(): string
     {
         return $this->getJsonValuesStore()->getValue('acquirer_id');
     }
@@ -49,7 +40,7 @@ abstract class TestCase extends \PHPUnit\Framework\TestCase
      * @return string
      * @throws Exception
      */
-    protected function getApiEndpoint()
+    protected function getApiEndpoint(): string
     {
         return $this->getJsonValuesStore()->getValue('api_endpoint');
     }
@@ -58,7 +49,7 @@ abstract class TestCase extends \PHPUnit\Framework\TestCase
      * @return string
      * @throws Exception
      */
-    protected function getProxyHost()
+    protected function getProxyHost(): string
     {
         return $this->getJsonValuesStore()->getValue('proxy_host', false);
     }
@@ -67,7 +58,7 @@ abstract class TestCase extends \PHPUnit\Framework\TestCase
      * @return string
      * @throws Exception
      */
-    protected function getProxyPort()
+    protected function getProxyPort(): string
     {
         return $this->getJsonValuesStore()->getValue('proxy_port', false);
     }
@@ -76,7 +67,7 @@ abstract class TestCase extends \PHPUnit\Framework\TestCase
      * @return string
      * @throws Exception
      */
-    protected function getProxyUsername()
+    protected function getProxyUsername(): string
     {
         return $this->getJsonValuesStore()->getValue('proxy_username', false);
     }
@@ -85,7 +76,7 @@ abstract class TestCase extends \PHPUnit\Framework\TestCase
      * @return string
      * @throws Exception
      */
-    protected function getProxyPassword()
+    protected function getProxyPassword(): string
     {
         return $this->getJsonValuesStore()->getValue('proxy_password', false);
     }
@@ -94,7 +85,7 @@ abstract class TestCase extends \PHPUnit\Framework\TestCase
      * @return string
      * @throws Exception
      */
-    protected function getOAuth2ClientId()
+    protected function getOAuth2ClientId(): string
     {
         return $this->getJsonValuesStore()->getValue('oauth2_client_id', false);
     }
@@ -103,7 +94,7 @@ abstract class TestCase extends \PHPUnit\Framework\TestCase
      * @return string
      * @throws Exception
      */
-    protected function getOAuth2ClientSecret()
+    protected function getOAuth2ClientSecret(): string
     {
         return $this->getJsonValuesStore()->getValue('oauth2_client_secret', false);
     }
@@ -112,7 +103,7 @@ abstract class TestCase extends \PHPUnit\Framework\TestCase
      * @return string
      * @throws Exception
      */
-    protected function getOAuth2TokenUri()
+    protected function getOAuth2TokenUri(): string
     {
         return $this->getJsonValuesStore()->getValue('oauth2_token_uri', false);
     }
@@ -121,7 +112,7 @@ abstract class TestCase extends \PHPUnit\Framework\TestCase
      * @return string
      * @throws Exception
      */
-    protected function getHttpBinUrl()
+    protected function getHttpBinUrl(): string
     {
         $httpBinUrl = $this->getJsonValuesStore()->getValue('httpbin_url', false);
         if (is_null($httpBinUrl)) {
@@ -133,7 +124,7 @@ abstract class TestCase extends \PHPUnit\Framework\TestCase
     /**
      * @return JsonValuesStore
      */
-    protected function getJsonValuesStore()
+    protected function getJsonValuesStore(): JsonValuesStore
     {
         if (is_null($this->jsonValuesStore)) {
             $this->jsonValuesStore = new JsonValuesStore($this->configFilePath);
@@ -144,7 +135,7 @@ abstract class TestCase extends \PHPUnit\Framework\TestCase
     /**
      * @return CommunicatorConfiguration
      */
-    protected function getCommunicatorConfiguration()
+    protected function getCommunicatorConfiguration(): CommunicatorConfiguration
     {
         return new CommunicatorConfiguration(
             $this->getOAuth2ClientId(),
@@ -154,7 +145,8 @@ abstract class TestCase extends \PHPUnit\Framework\TestCase
         );
     }
 
-    protected function uuid() {
+    protected function uuid()
+    {
         // Generate 16 bytes (128 bits) of random data or use the data passed into the function.
         $data = random_bytes(16);
         assert(strlen($data) == 16);
@@ -168,7 +160,8 @@ abstract class TestCase extends \PHPUnit\Framework\TestCase
         return vsprintf('%s%s-%s-%s-%s-%s%s%s', str_split(bin2hex($data), 4));
     }
 
-    protected function skipWithoutHttpBin() {
+    protected function skipWithoutHttpBin()
+    {
         if (!$this->getHttpBinUrl()) {
             $this->markTestSkipped('Testing with httpbin not possible');
         }

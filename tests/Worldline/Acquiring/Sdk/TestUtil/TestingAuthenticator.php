@@ -6,17 +6,17 @@ use Worldline\Acquiring\Sdk\Authentication\Authenticator;
 class TestingAuthenticator implements Authenticator
 {
     /** @var string */
-    private $authorization;
+    private string $authorization;
 
     /**
      * @param string $authorization
      */
-    public function __construct($authorization = '')
+    public function __construct(string $authorization = '')
     {
         $this->authorization = $authorization;
     }
 
-    public function getAuthorization($httpMethod, $uriPath, $requestHeaders)
+    public function getAuthorization(string $httpMethod, string $uriPath, array $requestHeaders): string
     {
         return $this->authorization;
     }

@@ -1,13 +1,12 @@
 <?php
 namespace Worldline\Acquiring\Sdk\Logging;
 
+use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\TestCase;
 use Worldline\Acquiring\Sdk\Communication\ConnectionResponse;
 use Worldline\Acquiring\Sdk\Communication\InvalidResponseException;
 
-/**
- * @group logging
- */
+#[Group('logging')]
 class ResourceLoggerTest extends TestCase
 {
     public function testLog()

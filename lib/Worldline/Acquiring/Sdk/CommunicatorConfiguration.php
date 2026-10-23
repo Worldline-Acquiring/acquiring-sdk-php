@@ -14,47 +14,47 @@ class CommunicatorConfiguration
     /**
      * @var string
      */
-    private $authorizationId;
+    private string $authorizationId;
 
     /**
      * @var string
      */
-    private $authorizationSecret;
+    private string $authorizationSecret;
 
     /**
      * @var string|null
      */
-    private $oauth2Scopes;
+    private ?string $oauth2Scopes = null;
 
     /**
      * @var string
      */
-    private $apiEndpoint;
+    private string $apiEndpoint;
 
     /**
      * @var int
      */
-    private $connectTimeout;
+    private int $connectTimeout;
 
     /**
      * @var int
      */
-    private $readTimeout;
+    private int $readTimeout;
 
     /**
      * @var ProxyConfiguration|null
      */
-    private $proxyConfiguration;
+    private ?ProxyConfiguration $proxyConfiguration;
 
     /**
      * @var string
      */
-    private $integrator;
+    private string $integrator;
 
     /**
      * @var ShoppingCartExtension|null
      */
-    private $shoppingCartExtension = null;
+    private ?ShoppingCartExtension $shoppingCartExtension = null;
 
     /**
      * @param string $authorizationId
@@ -66,13 +66,13 @@ class CommunicatorConfiguration
      * @param int $readTimeout
      */
     public function __construct(
-        $authorizationId,
-        $authorizationSecret,
-        $apiEndpoint,
-        $integrator,
+        string             $authorizationId,
+        string             $authorizationSecret,
+        string             $apiEndpoint,
+        string             $integrator,
         ProxyConfiguration $proxyConfiguration = null,
-        $connectTimeout = -1,
-        $readTimeout = -1)
+        int                $connectTimeout = -1,
+        int                $readTimeout = -1)
     {
         $this->validateApiEndpoint($apiEndpoint);
         $this->validateIntegrator($integrator);
@@ -85,7 +85,7 @@ class CommunicatorConfiguration
         $this->readTimeout = $readTimeout;
     }
 
-    private function validateApiEndpoint($apiEndpoint)
+    private function validateApiEndpoint(string $apiEndpoint): void
     {
         $url = parse_url($apiEndpoint);
         if ($url === false) {
@@ -97,9 +97,9 @@ class CommunicatorConfiguration
         }
     }
 
-    private function validateIntegrator($integrator)
+    private function validateIntegrator(string $integrator): void
     {
-        if (is_null($integrator) || strlen(trim($integrator)) == 0) {
+        if (strlen(trim($integrator)) == 0) {
             throw new UnexpectedValueException("integrator is required");
         }
     }
@@ -107,7 +107,7 @@ class CommunicatorConfiguration
     /**
      * @return string An id used for authorization. This can be an OAuth2 client id, or something else.
      */
-    public function getAuthorizationId()
+    public function getAuthorizationId(): string
     {
         return $this->authorizationId;
     }
@@ -115,7 +115,7 @@ class CommunicatorConfiguration
     /**
      * @param string $authorizationId
      */
-    public function setAuthorizationId($authorizationId)
+    public function setAuthorizationId(string $authorizationId): void
     {
         $this->authorizationId = $authorizationId;
     }
@@ -123,7 +123,7 @@ class CommunicatorConfiguration
     /**
      * @return string A secret used for authorization. This can be an OAuth2 client secret, or something else.
      */
-    public function getAuthorizationSecret()
+    public function getAuthorizationSecret(): string
     {
         return $this->authorizationSecret;
     }
@@ -131,7 +131,7 @@ class CommunicatorConfiguration
     /**
      * @param string $authorizationSecret
      */
-    public function setAuthorizationSecret($authorizationSecret)
+    public function setAuthorizationSecret(string $authorizationSecret): void
     {
         $this->authorizationSecret = $authorizationSecret;
     }
@@ -140,7 +140,7 @@ class CommunicatorConfiguration
      * This method is an alias for getAuthorizationId.
      * @return string
      */
-    public function getOAuth2ClientId()
+    public function getOAuth2ClientId(): string
     {
         return $this->getAuthorizationId();
     }
@@ -149,7 +149,7 @@ class CommunicatorConfiguration
      * This method is an alias for setAuthorizationId.
      * @param string $oauth2ClientId
      */
-    public function setOAuth2ClientId($oauth2ClientId)
+    public function setOAuth2ClientId(string $oauth2ClientId): void
     {
         $this->setAuthorizationId($oauth2ClientId);
     }
@@ -158,7 +158,7 @@ class CommunicatorConfiguration
      * This method is an alias for getAuthorizationSecret.
      * @return string
      */
-    public function getOAuth2ClientSecret()
+    public function getOAuth2ClientSecret(): string
     {
         return $this->getAuthorizationSecret();
     }
@@ -167,7 +167,7 @@ class CommunicatorConfiguration
      * This method is an alias for setAuthorizationSecret.
      * @param string $oauth2ClientSecret
      */
-    public function setOAuth2ClientSecret($oauth2ClientSecret)
+    public function setOAuth2ClientSecret(string $oauth2ClientSecret): void
     {
         $this->setAuthorizationSecret($oauth2ClientSecret);
     }
@@ -183,7 +183,7 @@ class CommunicatorConfiguration
     /**
      * @param string|null $oauth2Scopes A space-separated list of scopes to use. If empty or null the SDK will provide a set of defaults.
      */
-    public function setOAuth2Scopes($oauth2Scopes)
+    public function setOAuth2Scopes(?string $oauth2Scopes): void
     {
         $this->oauth2Scopes = $oauth2Scopes;
     }
@@ -191,7 +191,7 @@ class CommunicatorConfiguration
     /**
      * @return string
      */
-    public function getApiEndpoint()
+    public function getApiEndpoint(): string
     {
         return $this->apiEndpoint;
     }
@@ -199,7 +199,7 @@ class CommunicatorConfiguration
     /**
      * @param string $apiEndpoint
      */
-    public function setApiEndpoint($apiEndpoint)
+    public function setApiEndpoint(string $apiEndpoint): void
     {
         $this->validateApiEndpoint($apiEndpoint);
         $this->apiEndpoint = $apiEndpoint;
@@ -208,7 +208,7 @@ class CommunicatorConfiguration
     /**
      * @return ProxyConfiguration|null
      */
-    public function getProxyConfiguration()
+    public function getProxyConfiguration(): ?ProxyConfiguration
     {
         return $this->proxyConfiguration;
     }
@@ -216,7 +216,7 @@ class CommunicatorConfiguration
     /**
      * @param ProxyConfiguration|null $proxyConfiguration
      */
-    public function setProxyConfiguration(ProxyConfiguration $proxyConfiguration = null)
+    public function setProxyConfiguration(ProxyConfiguration $proxyConfiguration = null): void
     {
         $this->proxyConfiguration = $proxyConfiguration;
     }
@@ -224,7 +224,7 @@ class CommunicatorConfiguration
     /**
      * @return int
      */
-    public function getConnectTimeout()
+    public function getConnectTimeout(): int
     {
         return $this->connectTimeout;
     }
@@ -232,7 +232,7 @@ class CommunicatorConfiguration
     /**
      * @param int $connectTimeout
      */
-    public function setConnectTimeout($connectTimeout)
+    public function setConnectTimeout(int $connectTimeout): void
     {
         $this->connectTimeout = $connectTimeout;
     }
@@ -240,7 +240,7 @@ class CommunicatorConfiguration
     /**
      * @return int
      */
-    public function getReadTimeout()
+    public function getReadTimeout(): int
     {
         return $this->readTimeout;
     }
@@ -248,7 +248,7 @@ class CommunicatorConfiguration
     /**
      * @param int $readTimeout
      */
-    public function setReadTimeout($readTimeout)
+    public function setReadTimeout(int $readTimeout): void
     {
         $this->readTimeout = $readTimeout;
     }
@@ -256,7 +256,7 @@ class CommunicatorConfiguration
     /**
      * @return string
      */
-    public function getIntegrator()
+    public function getIntegrator(): string
     {
         return $this->integrator;
     }
@@ -264,7 +264,7 @@ class CommunicatorConfiguration
     /**
      * @param string $integrator
      */
-    public function setIntegrator($integrator)
+    public function setIntegrator(string $integrator): void
     {
         $this->validateIntegrator($integrator);
         $this->integrator = $integrator;
@@ -273,7 +273,7 @@ class CommunicatorConfiguration
     /**
      * @return ShoppingCartExtension|null
      */
-    public function getShoppingCartExtension()
+    public function getShoppingCartExtension(): ?ShoppingCartExtension
     {
         return $this->shoppingCartExtension;
     }
@@ -281,7 +281,7 @@ class CommunicatorConfiguration
     /**
      * @param ShoppingCartExtension|null $shoppingCartExtension
      */
-    public function setShoppingCartExtension(ShoppingCartExtension $shoppingCartExtension = null)
+    public function setShoppingCartExtension(ShoppingCartExtension $shoppingCartExtension = null): void
     {
         $this->shoppingCartExtension = $shoppingCartExtension;
     }

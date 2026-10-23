@@ -17,25 +17,25 @@ use Worldline\Acquiring\Sdk\JSON\JSONUtil;
 class OAuth2Authenticator implements Authenticator
 {
     /** @var string */
-    private $oauth2TokenUri;
+    private string $oauth2TokenUri;
 
     /** @var string */
-    private $oauth2ClientId;
+    private string $oauth2ClientId;
 
     /** @var string */
-    private $oauth2ClientSecret;
+    private string $oauth2ClientSecret;
 
     /** @var stdClass|null */
-    private $customTokenType;
+    private ?stdClass $customTokenType;
 
     /** @var array */
-    private $tokenTypesPerPath;
+    private array $tokenTypesPerPath;
 
     /** @var OAuth2TokenCache */
-    private $tokenCache;
+    private OAuth2TokenCache $tokenCache;
 
     /** @var CommunicatorConfiguration */
-    private $communicatorConfiguration;
+    private CommunicatorConfiguration $communicatorConfiguration;
 
     /**
      * @param CommunicatorConfiguration $communicatorConfiguration
@@ -44,9 +44,10 @@ class OAuth2Authenticator implements Authenticator
      */
     public function __construct(
         CommunicatorConfiguration $communicatorConfiguration,
-        $oauth2TokenUri,
-        OAuth2TokenCache $tokenCache = null
-    ) {
+        string                    $oauth2TokenUri,
+        OAuth2TokenCache          $tokenCache = null
+    )
+    {
         $this->communicatorConfiguration = $communicatorConfiguration;
         $this->oauth2TokenUri = $oauth2TokenUri;
         $this->oauth2ClientId = $communicatorConfiguration->getOAuth2ClientId();
@@ -69,7 +70,7 @@ class OAuth2Authenticator implements Authenticator
      * @param string[] $requestHeaders
      * @return string
      */
-    public function getAuthorization($httpMethod, $uriPath, $requestHeaders)
+    public function getAuthorization(string $httpMethod, string $uriPath, array $requestHeaders): string
     {
         $tokenType = $this->customTokenType ?: $this->getTokenType($uriPath);
         $tokenIdentifier = $tokenType->tokenIdentifier;
@@ -125,12 +126,12 @@ class OAuth2Authenticator implements Authenticator
     /**
      * @return Connection
      */
-    protected function createConnection()
+    protected function createConnection(): Connection
     {
         return new DefaultConnection($this->communicatorConfiguration);
     }
 
-    private function getTokenType($fullPath)
+    private function getTokenType($fullPath): stdClass
     {
         foreach ($this->tokenTypesPerPath as $path => $tokenType) {
             if (self::endsWith($fullPath, $path) || self::contains($fullPath, $path . '/')) {
@@ -141,17 +142,17 @@ class OAuth2Authenticator implements Authenticator
         throw new InvalidArgumentException("Scope could not be found for path $fullPath");
     }
 
-    private static function endsWith($haystack, $needle)
+    private static function endsWith(string $haystack, string $needle): bool
     {
         return substr_compare($haystack, $needle, -strlen($needle)) === 0;
     }
 
-    private static function contains($haystack, $needle)
+    private static function contains(string $haystack, string $needle): bool
     {
         return strpos($haystack, $needle) !== false;
     }
 
-    private static function createTokenType($oauth2Scopes)
+    private static function createTokenType(string $oauth2Scopes): stdClass
     {
         $tokenType = new stdClass();
         $tokenType->scopes = $oauth2Scopes;

@@ -1,15 +1,13 @@
 <?php
 namespace Worldline\Acquiring\Sdk;
 
+use PHPUnit\Framework\Attributes\Group;
 use ReflectionMethod;
 use Worldline\Acquiring\Sdk\Communication\MetadataProvider;
 use Worldline\Acquiring\Sdk\Domain\ShoppingCartExtension;
 use Worldline\Acquiring\Sdk\TestUtil\TestingAuthenticator;
 
-/**
- * @group request_header
- *
- */
+#[Group('request_header')]
 class CommunicatorRequestHeaderTest extends TestCase
 {
     public function testMultiLineHeader()
@@ -140,14 +138,14 @@ class CommunicatorRequestHeaderTest extends TestCase
 
     private function getRequestHeaders(
         CommunicatorConfiguration $communicatorConfiguration,
-        $httpMethod,
-        $relativeUri,
-        $contentType = ''
-    ) {
+        string                    $httpMethod,
+        string                    $relativeUri,
+        string                    $contentType = ''
+    )
+    {
         $authenticator = new TestingAuthenticator();
         $communicator = new Communicator($communicatorConfiguration, $authenticator);
         $method = new ReflectionMethod($communicator, 'getRequestHeaders');
-        $method->setAccessible(true);
         return $method->invoke($communicator, $httpMethod, $relativeUri, $contentType);
     }
 }

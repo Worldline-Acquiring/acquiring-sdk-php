@@ -1,19 +1,19 @@
 <?php
 namespace Worldline\Acquiring\Sdk\Logging;
 
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\TestCase;
 
-/**
- * @group obfuscation
- */
+#[Group('obfuscation')]
 class BodyObfuscatorTest extends TestCase
 {
     /**
-     * @dataProvider jsonObfuscationProvider
      * @param string $jsonBody
      * @param string $obfuscatedJsonBody
      */
-    public function testJsonObfuscation($jsonBody, $obfuscatedJsonBody)
+    #[DataProvider('jsonObfuscationProvider')]
+    public function testJsonObfuscation(string $jsonBody, string $obfuscatedJsonBody)
     {
         $bodyObfuscator = new BodyObfuscator();
         $this->assertEquals(
@@ -23,11 +23,11 @@ class BodyObfuscatorTest extends TestCase
     }
 
     /**
-     * @dataProvider jsonObfuscationProvider
      * @param string $jsonBody
      * @param string $obfuscatedJsonBody
      */
-    public function testJsonObfuscationUTF8($jsonBody, $obfuscatedJsonBody)
+    #[DataProvider('jsonObfuscationProvider')]
+    public function testJsonObfuscationUTF8(string $jsonBody, string $obfuscatedJsonBody)
     {
         $bodyObfuscator = new BodyObfuscator();
         $this->assertEquals(
@@ -39,7 +39,7 @@ class BodyObfuscatorTest extends TestCase
     /**
      * @return array
      */
-    public function jsonObfuscationProvider()
+    public static function jsonObfuscationProvider(): array
     {
         $testObjects = array(
             array(
@@ -115,11 +115,11 @@ class BodyObfuscatorTest extends TestCase
     }
 
     /**
-     * @dataProvider skipObfuscationProvider
      * @param string $contentType
      * @param string $value
      */
-    public function testSkipObfuscation($contentType, $value)
+    #[DataProvider('skipObfuscationProvider')]
+    public function testSkipObfuscation(string $contentType, string $value)
     {
         $bodyObfuscator = new BodyObfuscator();
         $this->assertEquals($value, $bodyObfuscator->obfuscateBody($contentType, $value));
@@ -128,7 +128,7 @@ class BodyObfuscatorTest extends TestCase
     /**
      * @return array
      */
-    public function skipObfuscationProvider()
+    public static function skipObfuscationProvider(): array
     {
         return array(
             array(BodyObfuscator::MIME_APPLICATION_JSON, 'foo'),
@@ -141,11 +141,11 @@ class BodyObfuscatorTest extends TestCase
         );
     }
     /**
-     * @dataProvider jsonCustomObfuscationProvider
      * @param string $jsonBody
      * @param string $obfuscatedJsonBody
      */
-    public function testJsonCustomObfuscation($jsonBody, $obfuscatedJsonBody)
+    #[DataProvider('jsonCustomObfuscationProvider')]
+    public function testJsonCustomObfuscation(string $jsonBody, string $obfuscatedJsonBody)
     {
         $bodyObfuscator = new BodyObfuscator();
         $bodyObfuscator->setCustomRule('cardnumber', function ($value) {
@@ -161,7 +161,7 @@ class BodyObfuscatorTest extends TestCase
     /**
      * @return array
      */
-    public function jsonCustomObfuscationProvider()
+    public static function jsonCustomObfuscationProvider(): array
     {
         $testObjects = array(
             array(

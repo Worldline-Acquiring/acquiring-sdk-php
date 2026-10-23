@@ -1,12 +1,10 @@
 <?php
 
+use PHPUnit\Framework\Attributes\Group;
 use Worldline\Acquiring\Sdk\ClientTestCase;
 use Worldline\Acquiring\Sdk\V1\Acquirer\Merchant\Cardpayments\GetPaymentStatusParams;
 
-/**
- * @group integration
- *
- */
+#[Group('integration')]
 class ProcessPaymentTest extends ClientTestCase
 {
     public function testProcessPayment()

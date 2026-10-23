@@ -5,11 +5,6 @@ use PHPUnit\Framework\TestCase;
 
 class HttpHeaderHelperTest extends TestCase
 {
-    public function __construct()
-    {
-        parent::__construct();
-    }
-
     public function testGenerateStatusLine()
     {
         $rawHeaders = array('HTTP/1.0 200 OK');

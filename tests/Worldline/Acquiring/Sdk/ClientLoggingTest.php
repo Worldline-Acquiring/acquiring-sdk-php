@@ -1,16 +1,16 @@
 <?php
 namespace Worldline\Acquiring\Sdk;
 
+use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\TestCase;
+use Worldline\Acquiring\Sdk\Logging\CommunicatorLogger;
 
-/**
- * @group logging
- */
+#[Group('logging')]
 class ClientLoggingTest extends TestCase
 {
     public function testEnableLoggingCascade()
     {
-        $logger = $this->getMockBuilder('\Worldline\Acquiring\Sdk\Logging\CommunicatorLogger')->getMock();
+        $logger = $this->createStub(CommunicatorLogger::class);
         $communicator = $this->getMockBuilder('\Worldline\Acquiring\Sdk\Communicator')->disableOriginalConstructor()->getMock();
         $communicator->expects($this->once())->method('enableLogging')->with($this->equalTo($logger));
         $communicator->expects($this->never())->method('disableLogging');
@@ -29,7 +29,7 @@ class ClientLoggingTest extends TestCase
 
     public function testMultipleEnableAndDisableLoggingCascades()
     {
-        $logger = $this->getMockBuilder('\Worldline\Acquiring\Sdk\Logging\CommunicatorLogger')->getMock();
+        $logger = $this->createStub(CommunicatorLogger::class);
         $communicator = $this->getMockBuilder('\Worldline\Acquiring\Sdk\Communicator')->disableOriginalConstructor()->getMock();
         $communicator->expects($this->exactly(3))->method('enableLogging')->with($this->equalTo($logger));
         $communicator->expects($this->exactly(2))->method('disableLogging');

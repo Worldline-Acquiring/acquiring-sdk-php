@@ -1,24 +1,21 @@
 <?php
 namespace Worldline\Acquiring\Sdk;
 
+use PHPUnit\Framework\Attributes\Group;
 use Worldline\Acquiring\Sdk\Communication\InvalidResponseException;
 use Worldline\Acquiring\Sdk\Communication\ResponseClassMap;
 use Worldline\Acquiring\Sdk\Domain\DataObject;
 use Worldline\Acquiring\Sdk\TestUtil\AppendingBodyHandler;
 use Worldline\Acquiring\Sdk\TestUtil\TestingAuthenticator;
 
-/**
- * @group communicator
- *
- */
+#[Group('communicator')]
 class CommunicatorTest extends TestCase
 {
-
     /** @var Communicator */
-    protected $defaultCommunicator = null;
+    protected ?Communicator $defaultCommunicator = null;
 
     /** @var ResponseClassMap */
-    protected $defaultResponseClassMap = null;
+    protected ?ResponseClassMap $defaultResponseClassMap = null;
 
     public function setUp(): void
     {
@@ -123,9 +120,9 @@ class CommunicatorTest extends TestCase
 
 class SimpleHttpBinResponse extends DataObject
 {
-    public $url;
+    public ?string $url;
 
-    public function toObject()
+    public function toObject(): object
     {
         $object = parent::toObject();
         if (!is_null($this->url)) {
@@ -134,7 +131,7 @@ class SimpleHttpBinResponse extends DataObject
         return $object;
     }
 
-    public function fromObject($object)
+    public function fromObject(object $object): SimpleHttpBinResponse
     {
         parent::fromObject($object);
         if (property_exists($object, 'url')) {

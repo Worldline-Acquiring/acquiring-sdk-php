@@ -1,11 +1,9 @@
 <?php
 
+use PHPUnit\Framework\Attributes\Group;
 use Worldline\Acquiring\Sdk\ClientTestCase;
 
-/**
- * @group integration
- *
- */
+#[Group('integration')]
 class RequestDccRateTest extends ClientTestCase
 {
     public function testRequestDccRate()

@@ -1,15 +1,14 @@
 <?php
 namespace Worldline\Acquiring\Sdk\Authentication;
 
+use PHPUnit\Framework\Attributes\Group;
+use Worldline\Acquiring\Sdk\Communication\Connection;
 use Worldline\Acquiring\Sdk\Communication\ConnectionResponse;
 use Worldline\Acquiring\Sdk\CommunicatorConfiguration;
 use Worldline\Acquiring\Sdk\TestCase;
 use Worldline\Acquiring\Sdk\TestUtil\TestingConnection;
 
-/**
- * @group authentication
- *
- */
+#[Group('authentication')]
 class OAuth2AuthenticatorTest extends TestCase
 {
     public function testGetAuthorization()
@@ -151,8 +150,8 @@ EOD;
 
 class TestOAuth2Authenticator extends OAuth2Authenticator
 {
-    private $response;
-    private $connectionCount;
+    private ConnectionResponse $response;
+    private int $connectionCount;
 
     public function __construct(CommunicatorConfiguration $configuration, OAuth2TokenCache $tokenCache, ConnectionResponse $response)
     {
@@ -161,13 +160,13 @@ class TestOAuth2Authenticator extends OAuth2Authenticator
         $this->connectionCount = 0;
     }
 
-    protected function createConnection()
+    protected function createConnection(): Connection
     {
         $this->connectionCount++;
         return new TestingConnection($this->response);
     }
 
-    public function getConnectionCount()
+    public function getConnectionCount(): int
     {
         return $this->connectionCount;
     }

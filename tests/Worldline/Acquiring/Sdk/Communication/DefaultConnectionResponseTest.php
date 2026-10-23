@@ -1,12 +1,10 @@
 <?php
 namespace Worldline\Acquiring\Sdk\Communication;
 
+use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\TestCase;
 
-/**
- * @group default_connection
- *
- */
+#[Group('default_connection')]
 class DefaultConnectionResponseTest extends TestCase
 {
     public function testGetters()

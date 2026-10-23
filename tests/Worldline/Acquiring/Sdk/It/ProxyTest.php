@@ -1,12 +1,10 @@
 <?php
 namespace Worldline\Acquiring\Sdk\It;
 
+use PHPUnit\Framework\Attributes\Group;
 use Worldline\Acquiring\Sdk\ClientTestCase;
 
-/**
- * @group integration
- *
- */
+#[Group('integration')]
 class ProxyTest extends ClientTestCase
 {
     public function testProxy()

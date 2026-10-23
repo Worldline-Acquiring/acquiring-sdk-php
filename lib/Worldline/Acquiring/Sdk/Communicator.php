@@ -29,19 +29,19 @@ class Communicator
     const MIME_APPLICATION_JSON = 'application/json';
 
     /** @var string */
-    private $apiEndpoint;
+    private string $apiEndpoint;
 
     /** @var Authenticator */
-    private $authenticator;
+    private Authenticator $authenticator;
 
     /** @var Connection */
-    private $connection;
+    private Connection $connection;
 
     /** @var MetadataProvider */
-    private $metadataProvider;
+    private MetadataProvider $metadataProvider;
 
     /** @var ResponseFactory|null */
-    private $responseFactory = null;
+    private ?ResponseFactory $responseFactory = null;
 
     /**
      * @param CommunicatorConfiguration $communicatorConfiguration
@@ -50,9 +50,10 @@ class Communicator
      */
     public function __construct(
         CommunicatorConfiguration $communicatorConfiguration,
-        Authenticator $authenticator,
-        Connection $connection = null
-    ) {
+        Authenticator             $authenticator,
+        Connection                $connection = null
+    )
+    {
         $this->apiEndpoint = $communicatorConfiguration->getApiEndpoint();
         $this->authenticator = $authenticator;
         $this->connection = $connection != null ? $connection : new DefaultConnection($communicatorConfiguration);
@@ -62,7 +63,7 @@ class Communicator
     /**
      * @param CommunicatorLogger $communicatorLogger
      */
-    public function enableLogging(CommunicatorLogger $communicatorLogger)
+    public function enableLogging(CommunicatorLogger $communicatorLogger): void
     {
         $this->connection->enableLogging($communicatorLogger);
     }
@@ -70,7 +71,7 @@ class Communicator
     /**
      *
      */
-    public function disableLogging()
+    public function disableLogging(): void
     {
         $this->connection->disableLogging();
     }
@@ -85,10 +86,11 @@ class Communicator
      */
     public function get(
         ResponseClassMap $responseClassMap,
-        $relativeUriPath,
-        RequestObject $requestParameters = null,
-        CallContext $callContext = null
-    ) {
+        string           $relativeUriPath,
+        RequestObject    $requestParameters = null,
+        CallContext      $callContext = null
+    ): ?DataObject
+    {
         $relativeUriPathWithRequestParameters =
             $this->getRelativeUriPathWithRequestParameters($relativeUriPath, $requestParameters);
         $requestHeaders =
@@ -125,12 +127,13 @@ class Communicator
      * @throws Exception
      */
     public function getWithBinaryResponse(
-        callable $bodyHandler,
+        callable         $bodyHandler,
         ResponseClassMap $responseClassMap,
-        $relativeUriPath,
-        RequestObject $requestParameters = null,
-        CallContext $callContext = null
-    ) {
+        string           $relativeUriPath,
+        RequestObject    $requestParameters = null,
+        CallContext      $callContext = null
+    ): void
+    {
         $relativeUriPathWithRequestParameters =
             $this->getRelativeUriPathWithRequestParameters($relativeUriPath, $requestParameters);
         $requestHeaders =
@@ -171,10 +174,11 @@ class Communicator
      */
     public function delete(
         ResponseClassMap $responseClassMap,
-        $relativeUriPath,
-        RequestObject $requestParameters = null,
-        CallContext $callContext = null
-    ) {
+        string           $relativeUriPath,
+        RequestObject    $requestParameters = null,
+        CallContext      $callContext = null
+    ): ?DataObject
+    {
         $relativeUriPathWithRequestParameters =
             $this->getRelativeUriPathWithRequestParameters($relativeUriPath, $requestParameters);
         $requestHeaders =
@@ -211,12 +215,13 @@ class Communicator
      * @throws Exception
      */
     public function deleteWithBinaryResponse(
-        callable $bodyHandler,
+        callable         $bodyHandler,
         ResponseClassMap $responseClassMap,
-        $relativeUriPath,
-        RequestObject $requestParameters = null,
-        CallContext $callContext = null
-    ) {
+        string           $relativeUriPath,
+        RequestObject    $requestParameters = null,
+        CallContext      $callContext = null
+    ): void
+    {
         $relativeUriPathWithRequestParameters =
             $this->getRelativeUriPathWithRequestParameters($relativeUriPath, $requestParameters);
         $requestHeaders =
@@ -258,11 +263,12 @@ class Communicator
      */
     public function post(
         ResponseClassMap $responseClassMap,
-        $relativeUriPath,
-        $requestBodyObject = null,
-        RequestObject $requestParameters = null,
-        CallContext $callContext = null
-    ) {
+        string           $relativeUriPath,
+                         $requestBodyObject = null,
+        RequestObject    $requestParameters = null,
+        CallContext      $callContext = null
+    ): ?DataObject
+    {
         $relativeUriPathWithRequestParameters =
             $this->getRelativeUriPathWithRequestParameters($relativeUriPath, $requestParameters);
         if ($requestBodyObject instanceof MultipartFormDataObject) {
@@ -314,13 +320,14 @@ class Communicator
      * @throws Exception
      */
     public function postWithBinaryResponse(
-        callable $bodyHandler,
+        callable         $bodyHandler,
         ResponseClassMap $responseClassMap,
-        $relativeUriPath,
-        $requestBodyObject = null,
-        RequestObject $requestParameters = null,
-        CallContext $callContext = null
-    ) {
+        string           $relativeUriPath,
+                         $requestBodyObject = null,
+        RequestObject    $requestParameters = null,
+        CallContext      $callContext = null
+    ): void
+    {
         $relativeUriPathWithRequestParameters =
             $this->getRelativeUriPathWithRequestParameters($relativeUriPath, $requestParameters);
         if ($requestBodyObject instanceof MultipartFormDataObject) {
@@ -376,11 +383,12 @@ class Communicator
      */
     public function put(
         ResponseClassMap $responseClassMap,
-        $relativeUriPath,
-        $requestBodyObject = null,
-        RequestObject $requestParameters = null,
-        CallContext $callContext = null
-    ) {
+        string           $relativeUriPath,
+                         $requestBodyObject = null,
+        RequestObject    $requestParameters = null,
+        CallContext      $callContext = null
+    ): ?DataObject
+    {
         $relativeUriPathWithRequestParameters =
             $this->getRelativeUriPathWithRequestParameters($relativeUriPath, $requestParameters);
         if ($requestBodyObject instanceof MultipartFormDataObject) {
@@ -432,13 +440,14 @@ class Communicator
      * @throws Exception
      */
     public function putWithBinaryResponse(
-        callable $bodyHandler,
+        callable         $bodyHandler,
         ResponseClassMap $responseClassMap,
-        $relativeUriPath,
-        $requestBodyObject = null,
-        RequestObject $requestParameters = null,
-        CallContext $callContext = null
-    ) {
+        string           $relativeUriPath,
+                         $requestBodyObject = null,
+        RequestObject    $requestParameters = null,
+        CallContext      $callContext = null
+    ): void
+    {
         $relativeUriPathWithRequestParameters =
             $this->getRelativeUriPathWithRequestParameters($relativeUriPath, $requestParameters);
         if ($requestBodyObject instanceof MultipartFormDataObject) {
@@ -487,18 +496,18 @@ class Communicator
      * @param ConnectionResponse $response
      * @param CallContext|null $callContext
      */
-    protected function updateCallContext(ConnectionResponse $response, CallContext $callContext = null)
+    protected function updateCallContext(ConnectionResponse $response, CallContext $callContext = null): void
     {
         // no context specific headers at this time
     }
 
     /**
-     * @param $relativeUriPath
+     * @param string $relativeUriPath
      * @param RequestObject|null $requestParameters
      * @return string
      * @throws Exception
      */
-    protected function getRequestUri($relativeUriPath, RequestObject $requestParameters = null)
+    protected function getRequestUri(string $relativeUriPath, RequestObject $requestParameters = null): string
     {
         return
             $this->apiEndpoint .
@@ -513,11 +522,12 @@ class Communicator
      * @return string[]
      */
     protected function getRequestHeaders(
-        $httpMethod,
-        $relativeUriPathWithRequestParameters,
-        $contentType,
+        string      $httpMethod,
+        string      $relativeUriPathWithRequestParameters,
+        ?string     $contentType,
         CallContext $callContext = null
-    ) {
+    ): array
+    {
         $rfc2616Date = self::getRfc161Date();
         $requestHeaders = array();
         if ($contentType) {
@@ -534,7 +544,7 @@ class Communicator
     /**
      * @return string
      */
-    protected static function getRfc161Date()
+    protected static function getRfc161Date(): string
     {
         return gmdate('D, d M Y H:i:s T');
     }
@@ -545,9 +555,10 @@ class Communicator
      * @return string
      */
     protected function getRelativeUriPathWithRequestParameters(
-        $relativeUriPath,
+        string        $relativeUriPath,
         RequestObject $requestParameters = null
-    ) {
+    ): string
+    {
         if (is_null($requestParameters)) {
             return $relativeUriPath;
         }
@@ -556,13 +567,13 @@ class Communicator
             return $relativeUriPath;
         }
         $httpQuery = http_build_query($requestParameterObjectVars);
-        // remove [0], [1] etc that are added if properties are arrays
+        // remove [0], [1] etc. that are added if properties are arrays
         $httpQuery = preg_replace('/%5B[0-9]+%5D/simU', '', $httpQuery);
         return $relativeUriPath . '?' . $httpQuery;
     }
 
     /** @return ResponseFactory */
-    protected function getResponseFactory()
+    protected function getResponseFactory(): ResponseFactory
     {
         if (is_null($this->responseFactory)) {
             $this->responseFactory = new ResponseFactory();

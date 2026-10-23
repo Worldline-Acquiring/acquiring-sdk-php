@@ -1,20 +1,19 @@
 <?php
 
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Group;
 use Worldline\Acquiring\Sdk\Authentication\OAuth2Exception;
 use Worldline\Acquiring\Sdk\ClientTestCase;
 use Worldline\Acquiring\Sdk\V1\AuthorizationException;
 
-/**
- * @group integration
- *
- */
+#[Group('integration')]
 class CustomOAuth2ScopesTest extends ClientTestCase
 {
     /**
-     * @dataProvider validOAuth2ScopesProvider
-     * @param string $oauth2Scopes
+     * @param string|null $oauth2Scopes
      */
-    public function testWithValidScopes($oauth2Scopes)
+    #[DataProvider('validOAuth2ScopesProvider')]
+    public function testWithValidScopes(?string $oauth2Scopes)
     {
         $client = $this->getClientWithCustomScopes($oauth2Scopes);
 
@@ -27,7 +26,7 @@ class CustomOAuth2ScopesTest extends ClientTestCase
     /**
      * @return array
      */
-    public function validOAuth2ScopesProvider()
+    public static function validOAuth2ScopesProvider(): array
     {
         return array(
             array('processing_dcc_rate'),

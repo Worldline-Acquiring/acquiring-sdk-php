@@ -1,6 +1,7 @@
 <?php
 namespace Worldline\Acquiring\Sdk\It;
 
+use PHPUnit\Framework\Attributes\Group;
 use Worldline\Acquiring\Sdk\Communication\MultipartDataObject;
 use Worldline\Acquiring\Sdk\Communication\MultipartFormDataObject;
 use Worldline\Acquiring\Sdk\Communication\ResponseBuilder;
@@ -11,10 +12,7 @@ use Worldline\Acquiring\Sdk\Domain\UploadableFile;
 use Worldline\Acquiring\Sdk\TestCase;
 use Worldline\Acquiring\Sdk\TestUtil\TestingAuthenticator;
 
-/**
- * @group multipart/form-data
- *
- */
+#[Group('multipart/form-data')]
 class MultipartFormDataTest extends TestCase
 {
     public function testMultipartFormDataUploadPostWithMultipartFormDataObjectWithResponse()
@@ -208,10 +206,10 @@ class MultipartFormDataTest extends TestCase
 
 class HttpBinResponse extends DataObject
 {
-    public $form;
-    public $files;
+    public ?object $form;
+    public ?object $files;
 
-    public function toObject()
+    public function toObject(): object
     {
         $object = parent::toObject();
         if (!is_null($this->form)) {
@@ -223,7 +221,7 @@ class HttpBinResponse extends DataObject
         return $object;
     }
 
-    public function fromObject($object)
+    public function fromObject(object $object): HttpBinResponse
     {
         parent::fromObject($object);
         if (property_exists($object, 'form')) {
@@ -238,14 +236,14 @@ class HttpBinResponse extends DataObject
 
 class MultipartFormDataWrapper extends MultipartDataObject
 {
-    private $multipart;
+    private MultipartFormDataObject $multipart;
 
-    public function __construct($multipart)
+    public function __construct(MultipartFormDataObject $multipart)
     {
         $this->multipart = $multipart;
     }
 
-    public function toMultipartFormDataObject()
+    public function toMultipartFormDataObject(): MultipartFormDataObject
     {
         return $this->multipart;
     }
