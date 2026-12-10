@@ -11,21 +11,22 @@ use Worldline\Acquiring\Sdk\TestUtil\TestingAuthenticator;
 #[Group('communicator')]
 class CommunicatorTest extends TestCase
 {
-    /** @var Communicator */
+    /** @var ?Communicator */
     protected ?Communicator $defaultCommunicator = null;
 
-    /** @var ResponseClassMap */
+    /** @var ?ResponseClassMap */
     protected ?ResponseClassMap $defaultResponseClassMap = null;
 
+    /**
+     * @throws \Exception
+     */
     public function setUp(): void
     {
-        $this->skipWithoutHttpBin();
-
         $communicatorConfiguration = $this->getCommunicatorConfiguration();
-        $communicatorConfiguration->setApiEndpoint($this->getHttpBinUrl());
+        $communicatorConfiguration->setApiEndpoint($this->getMockServerUrl());
         $this->defaultCommunicator = new Communicator($communicatorConfiguration, new TestingAuthenticator());
         $this->defaultResponseClassMap = new ResponseClassMap();
-        $this->defaultResponseClassMap->defaultSuccessResponseClassName = '\Worldline\Acquiring\Sdk\SimpleHttpBinResponse';
+        $this->defaultResponseClassMap->defaultSuccessResponseClassName = '\Worldline\Acquiring\Sdk\SimpleEchoResponse';
         $this->defaultResponseClassMap->defaultErrorResponseClassName = '\Worldline\Acquiring\Sdk\TestUtil\TestErrorResponse';
     }
 
@@ -33,14 +34,20 @@ class CommunicatorTest extends TestCase
     {
     }
 
+    /**
+     * @throws \Exception
+     */
     public function testApiRequestGet()
     {
         $relativeUri = '/get';
         $response = $this->defaultCommunicator->get($this->defaultResponseClassMap, $relativeUri);
-        $this->assertInstanceOf('\Worldline\Acquiring\Sdk\SimpleHttpBinResponse', $response);
-        $this->assertEquals($this->getHttpBinUrl() . $relativeUri, $response->url);
+        $this->assertInstanceOf('\Worldline\Acquiring\Sdk\SimpleEchoResponse', $response);
+        $this->assertEquals($this->getMockServerUrl() . $relativeUri, $response->url);
     }
 
+    /**
+     * @throws \Exception
+     */
     public function testExceptionInvalidUrl()
     {
         try {
@@ -53,30 +60,42 @@ class CommunicatorTest extends TestCase
         $this->fail('an expected exception has not been raised');
     }
 
+    /**
+     * @throws \Exception
+     */
     public function testApiRequestPost()
     {
         $relativeUri = '/post';
         $response = $this->defaultCommunicator->post($this->defaultResponseClassMap, $relativeUri);
-        $this->assertInstanceOf('\Worldline\Acquiring\Sdk\SimpleHttpBinResponse', $response);
-        $this->assertEquals($this->getHttpBinUrl() . $relativeUri, $response->url);
+        $this->assertInstanceOf('\Worldline\Acquiring\Sdk\SimpleEchoResponse', $response);
+        $this->assertEquals($this->getMockServerUrl() . $relativeUri, $response->url);
     }
 
+    /**
+     * @throws \Exception
+     */
     public function testApiRequestPut()
     {
         $relativeUri = '/put';
         $response = $this->defaultCommunicator->put($this->defaultResponseClassMap, $relativeUri);
-        $this->assertInstanceOf('\Worldline\Acquiring\Sdk\SimpleHttpBinResponse', $response);
-        $this->assertEquals($this->getHttpBinUrl() . $relativeUri, $response->url);
+        $this->assertInstanceOf('\Worldline\Acquiring\Sdk\SimpleEchoResponse', $response);
+        $this->assertEquals($this->getMockServerUrl() . $relativeUri, $response->url);
     }
 
+    /**
+     * @throws \Exception
+     */
     public function testApiRequestDelete()
     {
         $relativeUri = '/delete';
         $response = $this->defaultCommunicator->delete($this->defaultResponseClassMap, $relativeUri);
-        $this->assertInstanceOf('\Worldline\Acquiring\Sdk\SimpleHttpBinResponse', $response);
-        $this->assertEquals($this->getHttpBinUrl() . $relativeUri, $response->url);
+        $this->assertInstanceOf('\Worldline\Acquiring\Sdk\SimpleEchoResponse', $response);
+        $this->assertEquals($this->getMockServerUrl() . $relativeUri, $response->url);
     }
 
+    /**
+     * @throws \Exception
+     */
     public function testApiRequestGetWithBinaryResponse()
     {
         $bodyHandler = new AppendingBodyHandler();
@@ -87,6 +106,9 @@ class CommunicatorTest extends TestCase
         $this->assertStringEndsWith('}', trim($bodyHandler->getBody()));
     }
 
+    /**
+     * @throws \Exception
+     */
     public function testApiRequestPostWithBinaryResponse()
     {
         $bodyHandler = new AppendingBodyHandler();
@@ -97,6 +119,9 @@ class CommunicatorTest extends TestCase
         $this->assertStringEndsWith('}', trim($bodyHandler->getBody()));
     }
 
+    /**
+     * @throws \Exception
+     */
     public function testApiRequestPutWithBinaryResponse()
     {
         $bodyHandler = new AppendingBodyHandler();
@@ -107,6 +132,9 @@ class CommunicatorTest extends TestCase
         $this->assertStringEndsWith('}', trim($bodyHandler->getBody()));
     }
 
+    /**
+     * @throws \Exception
+     */
     public function testApiRequestDeleteWithBinaryResponse()
     {
         $bodyHandler = new AppendingBodyHandler();
@@ -118,7 +146,7 @@ class CommunicatorTest extends TestCase
     }
 }
 
-class SimpleHttpBinResponse extends DataObject
+class SimpleEchoResponse extends DataObject
 {
     public ?string $url;
 
@@ -131,7 +159,7 @@ class SimpleHttpBinResponse extends DataObject
         return $object;
     }
 
-    public function fromObject(object $object): SimpleHttpBinResponse
+    public function fromObject(object $object): SimpleEchoResponse
     {
         parent::fromObject($object);
         if (property_exists($object, 'url')) {

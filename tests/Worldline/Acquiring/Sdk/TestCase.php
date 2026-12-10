@@ -2,6 +2,8 @@
 namespace Worldline\Acquiring\Sdk;
 
 use Exception;
+use Random\RandomException;
+use Worldline\Acquiring\Sdk\TestUtil\MockHttpServer;
 
 /**
  * Class TestCase
@@ -109,16 +111,11 @@ abstract class TestCase extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * @return string
-     * @throws Exception
+     * @return string The base URL of the local mock server, without a trailing slash.
      */
-    protected function getHttpBinUrl(): string
+    protected function getMockServerUrl(): string
     {
-        $httpBinUrl = $this->getJsonValuesStore()->getValue('httpbin_url', false);
-        if (is_null($httpBinUrl)) {
-            $httpBinUrl = 'http://httpbin.org';
-        }
-        return $httpBinUrl;
+        return MockHttpServer::getUrl();
     }
 
     /**
@@ -134,6 +131,7 @@ abstract class TestCase extends \PHPUnit\Framework\TestCase
 
     /**
      * @return CommunicatorConfiguration
+     * @throws Exception
      */
     protected function getCommunicatorConfiguration(): CommunicatorConfiguration
     {
@@ -145,6 +143,9 @@ abstract class TestCase extends \PHPUnit\Framework\TestCase
         );
     }
 
+    /**
+     * @throws RandomException
+     */
     protected function uuid()
     {
         // Generate 16 bytes (128 bits) of random data or use the data passed into the function.
@@ -158,12 +159,5 @@ abstract class TestCase extends \PHPUnit\Framework\TestCase
 
         // Output the 36 character UUID.
         return vsprintf('%s%s-%s-%s-%s-%s%s%s', str_split(bin2hex($data), 4));
-    }
-
-    protected function skipWithoutHttpBin()
-    {
-        if (!$this->getHttpBinUrl()) {
-            $this->markTestSkipped('Testing with httpbin not possible');
-        }
     }
 }

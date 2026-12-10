@@ -12,7 +12,7 @@ use Worldline\Acquiring\Sdk\Domain\ShoppingCartExtension;
  */
 class MetadataProvider
 {
-    const SDK_VERSION = '4.0.0';
+    const SDK_VERSION = '4.1.0';
 
     /** @var string */
     private $integrator;

@@ -20,6 +20,11 @@ class ApiActionResponseForRefund extends DataObject
     /**
      * @var string|null
      */
+    public ?string $authorizationCode = null;
+
+    /**
+     * @var string|null
+     */
     public ?string $operationId = null;
 
     /**
@@ -55,6 +60,9 @@ class ApiActionResponseForRefund extends DataObject
         $object = parent::toObject();
         if (!is_null($this->additionalResponseData)) {
             $object->additionalResponseData = $this->additionalResponseData->toObject();
+        }
+        if (!is_null($this->authorizationCode)) {
+            $object->authorizationCode = $this->authorizationCode;
         }
         if (!is_null($this->operationId)) {
             $object->operationId = $this->operationId;
@@ -92,6 +100,9 @@ class ApiActionResponseForRefund extends DataObject
             }
             $value = new AdditionalResponseData();
             $this->additionalResponseData = $value->fromObject($object->additionalResponseData);
+        }
+        if (property_exists($object, 'authorizationCode')) {
+            $this->authorizationCode = $object->authorizationCode;
         }
         if (property_exists($object, 'operationId')) {
             $this->operationId = $object->operationId;

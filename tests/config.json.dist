@@ -8,6 +8,5 @@
     "proxy_password":       "PASSWORD_OR_EMPTY",
     "oauth2_client_id":     "CLIENT_ID_OR_EMPTY",
     "oauth2_client_secret": "CLIENT_SECRET_OR_EMPTY",
-    "oauth2_token_uri":     "TOKEN_URI_OR_EMPTY",
-    "httpbin_url":          "http://httpbin.org"
+    "oauth2_token_uri":     "TOKEN_URI_OR_EMPTY"
 }

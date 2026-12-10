@@ -135,7 +135,7 @@ class ClientTestCase extends TestCase
      * @param int $amount
      * @return GetDccRateRequest
      */
-    protected function getGetDccRateRequest(int $amount = 200): GetDccRateRequest
+    protected function getGetDCCRateRequest(int $amount = 200): GetDccRateRequest
     {
         $request = new GetDccRateRequest();
         $request->operationId = $this->uuid();

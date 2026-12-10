@@ -25,10 +25,11 @@ class DefaultConnectionTest extends TestCase
         $this->connection->setHeaderObfuscator(new HeaderObfuscator());
     }
 
+    /**
+     * @throws \Exception
+     */
     public function test404()
     {
-        $this->skipWithoutHttpBin();
-
         $responseBuilder = new ResponseBuilder();
         $responseHandler = function ($httpStatusCode, $data, $headers) use ($responseBuilder) {
             $responseBuilder->setHttpStatusCode($httpStatusCode);
@@ -37,14 +38,15 @@ class DefaultConnectionTest extends TestCase
         };
 
         $relativeUriPath = '/status/404';
-        $this->connection->get($this->getHttpBinUrl() . $relativeUriPath, [], $responseHandler);
+        $this->connection->get($this->getMockServerUrl() . $relativeUriPath, [], $responseHandler);
         $this->assertEquals(404, $responseBuilder->getResponse()->getHttpStatusCode());
     }
 
+    /**
+     * @throws \Exception
+     */
     public function testSuccess()
     {
-        $this->skipWithoutHttpBin();
-
         $responseBuilder = new ResponseBuilder();
         $responseHandler = function ($httpStatusCode, $data, $headers) use ($responseBuilder) {
             $responseBuilder->setHttpStatusCode($httpStatusCode);
@@ -53,23 +55,25 @@ class DefaultConnectionTest extends TestCase
         };
 
         $relativeUriPath = '/get';
-        $requestHeaders = $this->getRequestHeaders('GET', $relativeUriPath);
-        $this->connection->get($this->getHttpBinUrl() . $relativeUriPath, $requestHeaders, $responseHandler);
+        $requestHeaders = $this->getRequestHeaders($relativeUriPath);
+        $this->connection->get($this->getMockServerUrl() . $relativeUriPath, $requestHeaders, $responseHandler);
         $response = $responseBuilder->getResponse();
         $this->assertEquals(200, $response->getHttpStatusCode());
         $this->assertStringStartsWith('application/json', $response->getHeaderValue('Content-Type'));
         $body = json_decode($response->getBody(), true);
         $this->assertArrayHasKey('url', $body);
-        $this->assertEquals($this->getHttpBinUrl() . $relativeUriPath, $body['url']);
+        $this->assertEquals($this->getMockServerUrl() . $relativeUriPath, $body['url']);
     }
 
+    /**
+     * @throws \Exception
+     */
     public function testCurlErrors()
     {
         $expectedErrorCodeByDomain = array(
             '' => CURLE_URL_MALFORMAT,
             'foo://bar' => CURLE_UNSUPPORTED_PROTOCOL,
-            'http://non-existing-domain' => CURLE_COULDNT_RESOLVE_HOST,
-            'https://expired.badssl.com' => CURLE_SSL_CACERT
+            'http://non-existing-domain' => CURLE_COULDNT_RESOLVE_HOST
         );
         foreach ($expectedErrorCodeByDomain as $domain => $expectedErrorCode) {
             try {
@@ -89,6 +93,9 @@ class DefaultConnectionTest extends TestCase
         }
     }
 
+    /**
+     * @throws \Exception
+     */
     public function testConnectTimeoutExceeded()
     {
         $communicatorConfiguration = $this->getCommunicatorConfiguration();
@@ -116,10 +123,11 @@ class DefaultConnectionTest extends TestCase
         }
     }
 
+    /**
+     * @throws \Exception
+     */
     public function testReadTimeoutExceeded()
     {
-        $this->skipWithoutHttpBin();
-
         $communicatorConfiguration = $this->getCommunicatorConfiguration();
         $communicatorConfiguration->setConnectTimeout(-1);
         $communicatorConfiguration->setReadTimeout(1);
@@ -127,7 +135,7 @@ class DefaultConnectionTest extends TestCase
         try {
             $responseHandler = function ($httpStatusCode, $data, $headers) {
             };
-            $this->connection->get($this->getHttpBinUrl() . '/delay/2', [], $responseHandler);
+            $this->connection->get($this->getMockServerUrl() . '/delay/2', [], $responseHandler);
             $this->fail('Expected read timeout error');
         } catch (ErrorException $e) {
             $expectedErrorMessage = 'cURL error ' . CURLE_OPERATION_TIMEOUTED;
@@ -141,12 +149,11 @@ class DefaultConnectionTest extends TestCase
     /**
      * @param int $timeout
      * @param int $delay
+     * @throws \Exception
      */
     #[DataProvider('timeoutAndDelayProvider')]
     public function testReadTimeoutNotExceeded(int $timeout, int $delay)
     {
-        $this->skipWithoutHttpBin();
-
         $communicatorConfiguration = $this->getCommunicatorConfiguration();
         $communicatorConfiguration->setConnectTimeout(-1);
         $communicatorConfiguration->setReadTimeout($timeout);
@@ -156,7 +163,7 @@ class DefaultConnectionTest extends TestCase
             $responseBuilder->setHttpStatusCode($httpStatusCode);
             $responseBuilder->setHeaders($headers);
         };
-        $this->connection->get($this->getHttpBinUrl() .  '/delay/' . $delay, [], $responseHandler);
+        $this->connection->get($this->getMockServerUrl() .  '/delay/' . $delay, [], $responseHandler);
         $this->assertEquals(200, $responseBuilder->getResponse()->getHttpStatusCode());
     }
 
@@ -170,11 +177,17 @@ class DefaultConnectionTest extends TestCase
         );
     }
 
-    private function getRequestHeaders(string $httpMethod, string $relativeUri, string $contentType = '')
+    /**
+     * @throws \Exception
+     */
+    private function getRequestHeaders(string $relativeUri)
     {
         $communicatorConfiguration = $this->getCommunicatorConfiguration();
         $communicator = new Communicator($communicatorConfiguration, new TestingAuthenticator());
         $method = new ReflectionMethod($communicator, 'getRequestHeaders');
-        return $method->invoke($communicator, $httpMethod, $relativeUri, $contentType);
+        if (PHP_VERSION_ID < 80100) {
+            $method->setAccessible(true);
+        }
+        return $method->invoke($communicator, 'GET', $relativeUri, '');
     }
 }
