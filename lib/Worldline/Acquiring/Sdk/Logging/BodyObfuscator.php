@@ -13,10 +13,14 @@ class BodyObfuscator
     const MIME_APPLICATION_JSON = 'application/json';
     const MIME_APPLICATION_PROBLEM_JSON = 'application/problem+json';
 
-    /** @var  ValueObfuscator */
+    /**
+     * @var ValueObfuscator
+     */
     protected ValueObfuscator $valueObfuscator;
 
-    /** @var array<string, callable> */
+    /**
+     * @var array<string, callable>
+     */
     private array $customRules = array();
 
     public function __construct()
@@ -27,6 +31,7 @@ class BodyObfuscator
     /**
      * @param string $contentType
      * @param string $body
+     *
      * @return string
      */
     public function obfuscateBody(string $contentType, string $body): string
@@ -51,6 +56,7 @@ class BodyObfuscator
 
     /**
      * @param mixed $value
+     *
      * @return mixed
      */
     protected function obfuscateDecodedJsonPart($value)
@@ -72,7 +78,6 @@ class BodyObfuscator
                     $elementValue = $this->obfuscateDecodedJsonPart($elementValue);
                 }
             }
-
         }
         return $value;
     }
@@ -80,9 +85,10 @@ class BodyObfuscator
     /**
      * @param string $key
      * @param scalar $value
-     * @return string
+     *
+     * @return scalar
      */
-    protected function obfuscateScalarValue(string $key, $value): string
+    protected function obfuscateScalarValue(string $key, $value): mixed
     {
         if (!is_scalar($value)) {
             throw new UnexpectedValueException('scalar value expected');
@@ -97,10 +103,26 @@ class BodyObfuscator
             case 'cardholderpostalcode':
             case 'cardsecuritycode':
             case 'city':
+            case 'countrysubdivisioncode':
+            case 'customerserviceemail':
+            case 'customerservicephonenumber':
+            case 'latitude':
+            case 'longitude':
+            case 'merchantcity':
+            case 'merchantname':
             case 'name':
             case 'postalcode':
+            case 'retailername':
             case 'statecode':
+            case 'taxid':
+            case 'value':
                 return $this->valueObfuscator->obfuscateAll($value);
+            case 'encryptedpinblock':
+            case 'keyserialnumber':
+            case 'randomvalue':
+            case 'track2data':
+            case 'zonepinkeyid':
+                return $this->valueObfuscator->obfuscateFixedLength(8);
             case 'bin':
             case 'paymentaccountreference':
                 return $this->valueObfuscator->obfuscateAllKeepStart($value, 6);
@@ -116,8 +138,10 @@ class BodyObfuscator
     }
 
     /**
-     * @param string $propertyName
+     * @param string   $propertyName
      * @param callable $customRule
+     *
+     * @return void
      */
     public function setCustomRule(string $propertyName, callable $customRule): void
     {

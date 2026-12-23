@@ -22,8 +22,7 @@ class HttpObfuscatorTest extends TestCase
         array  $requestHeaders,
         string $requestBody,
         string $expectedRawObfuscatedRequest
-    )
-    {
+    ) {
         $httpObfuscator = new HttpObfuscator();
         $this->assertEquals(
             $expectedRawObfuscatedRequest,
@@ -57,7 +56,7 @@ class HttpObfuscatorTest extends TestCase
                 array('Content-Type' => 'application/json'),
                 json_encode(array('name' => 'bar', 'value' => 'bar'), JSON_PRETTY_PRINT),
                 "POST /foo HTTP/1.1" . PHP_EOL . "Content-Type: application/json" . PHP_EOL . PHP_EOL .
-                json_encode(array('name' => '***', 'value' => 'bar'), JSON_PRETTY_PRINT)
+                json_encode(array('name' => '***', 'value' => '***'), JSON_PRETTY_PRINT)
             ),
             array(
                 'PUT',
@@ -126,7 +125,7 @@ class HttpObfuscatorTest extends TestCase
                     json_encode(array('name' => 'foo', 'value' => 'baz'), JSON_PRETTY_PRINT)
                 ),
                 "HTTP/1.1 201 Created" . PHP_EOL . "Content-Type: application/json" . PHP_EOL . PHP_EOL .
-                json_encode(array('name' => '***', 'value' => 'baz'), JSON_PRETTY_PRINT)
+                json_encode(array('name' => '***', 'value' => '***'), JSON_PRETTY_PRINT)
             ),
         );
     }

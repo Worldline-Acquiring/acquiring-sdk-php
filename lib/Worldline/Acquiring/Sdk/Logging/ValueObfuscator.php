@@ -8,12 +8,12 @@ namespace Worldline\Acquiring\Sdk\Logging;
  */
 class ValueObfuscator
 {
-    /** */
     const MASK_CHARACTER = '*';
 
     /**
      * @param string $value
-     * @param int $numberOfCharactersToKeep
+     * @param int    $numberOfCharactersToKeep
+     *
      * @return string
      */
     public function obfuscateAllKeepEnd(string $value, int $numberOfCharactersToKeep): string
@@ -22,17 +22,17 @@ class ValueObfuscator
             return $this->obfuscateAll($value);
         }
         if (mb_strlen($value, 'UTF-8') <= $numberOfCharactersToKeep) {
-            return $value;
+            return $this->obfuscateAll($value);
         }
         return
             str_repeat(static::MASK_CHARACTER, mb_strlen($value, 'UTF-8') - $numberOfCharactersToKeep) .
-            mb_substr($value, mb_strlen($value, 'UTF-8') - $numberOfCharactersToKeep, null, 'UTF-8')
-            ;
+            mb_substr($value, mb_strlen($value, 'UTF-8') - $numberOfCharactersToKeep, null, 'UTF-8');
     }
 
     /**
      * @param string $value
-     * @param int $numberOfCharactersToKeep
+     * @param int    $numberOfCharactersToKeep
+     *
      * @return string
      */
     public function obfuscateAllKeepStart(string $value, int $numberOfCharactersToKeep): string
@@ -41,16 +41,16 @@ class ValueObfuscator
             return $this->obfuscateAll($value);
         }
         if (mb_strlen($value, 'UTF-8') <= $numberOfCharactersToKeep) {
-            return $value;
+            return $this->obfuscateAll($value);
         }
         return
             mb_substr($value, 0, $numberOfCharactersToKeep, 'UTF-8') .
-            str_repeat(static::MASK_CHARACTER, mb_strlen($value, 'UTF-8') - $numberOfCharactersToKeep)
-            ;
+            str_repeat(static::MASK_CHARACTER, mb_strlen($value, 'UTF-8') - $numberOfCharactersToKeep);
     }
 
     /**
      * @param string $value
+     *
      * @return string
      */
     public function obfuscateAll(string $value): string
@@ -60,6 +60,7 @@ class ValueObfuscator
 
     /**
      * @param int $length
+     *
      * @return string
      */
     public function obfuscateFixedLength(int $length): string

@@ -88,7 +88,7 @@ class BodyObfuscatorTest extends TestCase
             ),
             array(
                 array('value' => 'foo'),
-                array('value' => 'foo')
+                array('value' => '***')
             ),
             array(
                 array('bin' => '1234567890'),
@@ -104,14 +104,20 @@ class BodyObfuscatorTest extends TestCase
             ),
             array(
                 array('fields' => array(array('name' => 'foo'), array('value' => 'foo'))),
-                array('fields' => array(array('name' => '***'), array('value' => 'foo')))
+                array('fields' => array(array('name' => '***'), array('value' => '***')))
             )
         );
-        return array_map(function (array $testObjectValues) {
-            return array_map(function ($testObjectValue) {
-                return json_encode($testObjectValue, JSON_PRETTY_PRINT);
-            }, $testObjectValues);
-        }, $testObjects);
+        return array_map(
+            function (array $testObjectValues) {
+                return array_map(
+                    function ($testObjectValue) {
+                        return json_encode($testObjectValue, JSON_PRETTY_PRINT);
+                    },
+                    $testObjectValues
+                );
+            },
+            $testObjects
+        );
     }
 
     /**
@@ -148,10 +154,13 @@ class BodyObfuscatorTest extends TestCase
     public function testJsonCustomObfuscation(string $jsonBody, string $obfuscatedJsonBody)
     {
         $bodyObfuscator = new BodyObfuscator();
-        $bodyObfuscator->setCustomRule('cardnumber', function ($value) {
-            return mb_substr($value, 0, 6) . str_repeat('*', 6) .
-                mb_substr($value, mb_strlen($value, 'UTF-8') - 4);
-        });
+        $bodyObfuscator->setCustomRule(
+            'cardnumber',
+            function ($value) {
+                return mb_substr($value, 0, 6) . str_repeat('*', 6) .
+                    mb_substr($value, mb_strlen($value, 'UTF-8') - 4);
+            }
+        );
         $this->assertEquals(
             $obfuscatedJsonBody,
             $bodyObfuscator->obfuscateBody(BodyObfuscator::MIME_APPLICATION_JSON, $jsonBody)
@@ -210,7 +219,7 @@ class BodyObfuscatorTest extends TestCase
             ),
             array(
                 array('value' => 'foo'),
-                array('value' => 'foo')
+                array('value' => '***')
             ),
             array(
                 array('bin' => '1234567890'),
@@ -226,13 +235,19 @@ class BodyObfuscatorTest extends TestCase
             ),
             array(
                 array('fields' => array(array('name' => 'foo'), array('value' => 'foo'))),
-                array('fields' => array(array('name' => '***'), array('value' => 'foo')))
+                array('fields' => array(array('name' => '***'), array('value' => '***')))
             )
         );
-        return array_map(function (array $testObjectValues) {
-            return array_map(function ($testObjectValue) {
-                return json_encode($testObjectValue, JSON_PRETTY_PRINT);
-            }, $testObjectValues);
-        }, $testObjects);
+        return array_map(
+            function (array $testObjectValues) {
+                return array_map(
+                    function ($testObjectValue) {
+                        return json_encode($testObjectValue, JSON_PRETTY_PRINT);
+                    },
+                    $testObjectValues
+                );
+            },
+            $testObjects
+        );
     }
 }
